@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8d5c4 50%, #d4c5b9 100%);
+            color: #2c3e50;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #1a3a52;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hearts {
+            font-size: 2em;
+            color: #c9ada7;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .dedication {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #d4c5b9;
+            animation: slideIn 1.5s ease-out;
+        }
+
+        .dedication p {
+            font-size: 1.3em;
+            color: #1a3a52;
+            font-style: italic;
+            margin: 15px 0;
+            line-height: 2;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #9a8c98;
+            animation: slideIn 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section:nth-child(even) {
+            border-left-color: #c9ada7;
+        }
+
+        .section h2 {
+            color: #1a3a52;
+            font-size: 2em;
+            margin-bottom: 25px;
+            font-weight: 400;
+            border-bottom: 2px solid #d4c5b9;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            color: #4a5568;
+        }
+
+        .highlight {
+            color: #1a3a52;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .ending {
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5f7f 100%);
+            color: #f5f5f0;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            animation: slideIn 1.5s ease-out;
+        }
+
+        .ending h2 {
+            color: #f5f5f0;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            border: none;
+        }
+
+        .ending p {
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #e8d5c4;
+        }
+
+        .love-note {
+            font-size: 1.5em;
+            color: #f5f5f0;
+            margin-top: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            color: #c9ada7;
+            opacity: 0.3;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart-float:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart-float:nth-child(2) { left: 25%; animation-delay: 3s; }
+        .heart-float:nth-child(3) { left: 40%; animation-delay: 1s; }
+        .heart-float:nth-child(4) { left: 55%; animation-delay: 4s; }
+        .heart-float:nth-child(5) { left: 70%; animation-delay: 2s; }
+        .heart-float:nth-child(6) { left: 85%; animation-delay: 5s; }
+
+        /* Stagger animation delays for sections */
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+        .section:nth-child(5) { animation-delay: 1s; }
+        .section:nth-child(6) { animation-delay: 1.2s; }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            .dedication, .section, .ending {
+                padding: 25px;
+            }
+            .dedication p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts">
+        <div class="heart-float">♡</div>
+        <div class="heart-float">♡</div>
+        <div class="heart-float">♡</div>
+        <div class="heart-float">♡</div>
+        <div class="heart-float">♡</div>
+        <div class="heart-float">♡</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Our Story</h1>
+            <div class="hearts">♡ ♡ ♡</div>
+        </div>
+
+        <div class="dedication">
+            <p><strong>This is the story of how Khushi and I met.</strong></p>
+            <p>She is my cutest and my sweetest girlfriend and my favourite person of all time.</p>
+            <p>Our story might not be interesting to everyone. It might even feel simple.</p>
+            <p>But for me this story is my life. It means everything.</p>
+            <br>
+            <p><span class="highlight">I love you so much. Truly. Deeply.</span></p>
+            <p>I am happy that you are mine right now.</p>
+            <p>I am happy that you exist.</p>
+            <p>And as long as you are with me I know I will be okay.</p>
+            <p><span class="highlight">I love you very very much Khushu.</span></p>
+        </div>
+
+        <div class="section">
+            <p>Our story did not start when we started talking.<br>
+            It did not even start when we followed each other.<br>
+            It started long before that before we were even aware of it.</p>
+            <p>There is a saying that <span class="highlight">a small thing from the past can decide the future.</span><br>
+            That is exactly what happened to us.</p>
+            <p>To explain it properly I divide our story into three parts:<br>
+            <strong>The past's present. The distant past. And the present we live in now.</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>The Past's Present</h2>
+            <p>When I was in eighth grade I still had friends from my old school. Anusha. Bibhuti. And a few others.</p>
+            <p>But Anusha and Bibhuti without knowing it became two of the most important characters in my love story.</p>
+            <p>I also had one online friend named Shubham.</p>
+            <p>We had an Instagram group chat with four people. Shubham. Anusha. Bibhuti. And me.</p>
+            <p>That group was chaos in the best way. Random talks. Screenshots. Jokes. Personal things. Nothing serious. Everything at once.</p>
+            <p>At that time Anusha liked me. She had already confessed to me. I rejected her and told her I only saw her as a friend.</p>
+            <p>I even thought about ghosting her but I delayed it. That delay was my fault.</p>
+            <p>Still I do not blame my past. Because if those mistakes had not happened I would not be here today with the person I love.</p>
+        </div>
+
+        <div class="section">
+            <h2>Shubham and Khushi</h2>
+            <p>Shubham was a certain kind of guy. Bold. Reckless. A playboy.</p>
+            <p>At one point he had four or five girlfriends at the same time. It was messy.</p>
+            <p>One day out of nowhere he sent me a screenshot in my DMs.</p>
+            <p>He said look at this I found a new girl I will win her over.</p>
+            <p>He treated it like a challenge even though I never asked for it.</p>
+            <p>I looked at the screenshot carefully. The name stood out.</p>
+            <p><span class="highlight">Khushi.</span></p>
+            <p>Something about it felt familiar.</p>
+            <p>I searched her Instagram profile and saw her full name. Khushi Ghimire.</p>
+            <p>The name stayed stuck in my head. I searched her on Facebook.</p>
+            <p>When her photos appeared everything suddenly made sense.</p>
+            <p><span class="highlight">She was my school crush.</span></p>
+        </div>
+
+        <div class="section">
+            <h2>The Distant Past — Sixth Grade</h2>
+            <p>To understand that we need to go further back. Sixth grade.</p>
+            <p>That morning I woke up very late. My best friends Aarav and Sahil were in my room.</p>
+            <p>I rushed to get ready and somehow reached the chowk where the school bus came.</p>
+            <p>I had smoked two joints earlier. I was completely high. My eyes were red. My body felt heavy. I was stumbling while walking.</p>
+            <p>Siddhant came running. The bus arrived at the exact moment. He held me and helped me get on the bus. We sat together on the same seat.</p>
+            <p>On the way he kept talking nonstop.</p>
+            <p>He said <span class="highlight">listen a new girl has joined our class she is very cute.</span></p>
+            <p>He would not stop. I barely responded. But one name kept echoing in my head.</p>
+            <p><span class="highlight">Khushi.</span></p>
+            <p>By the time we reached school that was the only thing I was hearing.</p>
+            <p>Classes happened like usual. We did more nonsense than studying.</p>
+            <p>Then lunch time came. We ate the worst chatpate from the school canteen and started walking back.</p>
+            <p>Near the stairs with the house flags Siddhant suddenly stopped. He pointed.</p>
+            <p><span class="highlight">She is there.</span></p>
+            <p>I looked. That was the first time I saw Khushi.</p>
+            <p>Siddhant walked up to her and started talking. I just stood there staring like an idiot.</p>
+            <p>Everything felt slow. Like a movie scene.</p>
+            <p>I used to think slow motion does not happen in real life. But I was high and she was unreal.</p>
+            <p><span class="highlight">Her short straight hair. Her baby face. Her pink school shirt.</span></p>
+            <p>She did not feel real. She felt angelic.</p>
+            <p><span class="highlight">That day she became my crush.</span></p>
+            <p>After that I almost stopped going to school. I only showed up for exams.</p>
+            <p>After final exams I left that school.</p>
+            <p>But even then she stayed in my head.</p>
+            <p>Later I joined a new school. My life started getting worse. Problems came one after another.</p>
+            <p>Slowly I forgot her. Or at least I thought I did.</p>
+        </div>
+
+        <div class="section">
+            <h2>Flashbacks</h2>
+            <p>Back to the present. Seeing her name again brought everything back at once.</p>
+            <p>Her face. Her smile. Her hair. Everything came rushing back.</p>
+            <p>Other memories hit too. I took morphine. There was a needle on the table beside me. I slipped into unconsciousness.</p>
+            <p>When I woke up I did not know if it was evening or night.</p>
+            <p>But one thing was clear in my mind.</p>
+            <p><span class="highlight">I could not let Shubham talk to her.</span></p>
+            <p>I texted him and warned him. I told him she was from Anusha and Bibhuti's school. That if something went wrong they would get dragged into it too.</p>
+            <p>He replied saying nothing would happen. That made me angry.</p>
+            <p>I felt helpless but desperate. So I opened the group chat.</p>
+            <p>I tagged Anusha and Bibhuti. I told them Shubham was talking to a girl from their school named Khushi. That he could drag them into trouble.</p>
+            <p>They exploded. Anusha and Bibhuti started shouting at Shubham. A fight broke out in the group.</p>
+            <p>In the end Shubham agreed to stop talking to Khushi. He hesitated but he agreed.</p>
+            <p>I felt relieved. The first step was done.</p>
+        </div>
+
+        <div class="section">
+            <h2>The Group and the First Follow</h2>
+            <p>Then I came up with another plan.</p>
+            <p>I told Shubham to create a group with everyone. Me. Him. Anusha. Bibhuti. And Khushi.</p>
+            <p>And to explain it as a prank. Everyone agreed. The group was made.</p>
+            <p>Khushi was added and everything was explained.</p>
+            <p><em>Khushu if that ever made you uncomfortable I am truly sorry.</em></p>
+            <p>That night I desperately wanted to follow her. I waited.</p>
+            <p>Just as I was about to send the request my phone vibrated.</p>
+            <p><span class="highlight">Khushighi underscore underscore underscore mire seven started following you.</span></p>
+            <p>I froze. She followed me first.</p>
+            <p>I smiled like a mad person.</p>
+            <p>I did not follow back immediately. I do not even know why. Maybe fear. Maybe excitement.</p>
+            <p>The next day she unfollowed me. I followed her.</p>
+            <p>That night she followed me back.</p>
+        </div>
+
+        <div class="section">
+            <h2>From First Chat to Love</h2>
+            <p>We had no real reason to talk.</p>
+            <p>A few days later I noticed Anusha's sister's name was Khushboo.</p>
+            <p>I texted Khushi. <em>Anusha ko didi.</em></p>
+            <p>She replied <em>huh.</em></p>
+            <p>That was how it started.</p>
+            <p>A little talking. Some editing related discussion. Nothing serious.</p>
+            <p>Then after BLE she replied to my Instagram note.</p>
+            <p>After that our conversations exploded. We talked every day.</p>
+            <p>I started sharing everything with her. Slowly she became my best friend.</p>
+            <p>Then came confessions. I confessed to her.</p>
+            <p>A lot happened.</p>
+            <p><span class="highlight">Finally we got into a relationship.</span></p>
+            <p>I proposed to her online. When she accepted me, my hands were shaking so much. I was standing on my bed and replying to her with my hands shaking as fuck.</p>
+            <p>That night I wrote a note:</p>
+            <div style="background: rgba(26, 58, 82, 0.1); padding: 30px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #1a3a52;">
+                <p style="text-align: center; font-weight: bold; color: #1a3a52; font-size: 1.2em; margin-bottom: 10px;">THE DAY SHE SAID YES</p>
+                <p style="text-align: center; font-style: italic; margin-bottom: 20px;">Thursday, September 11</p>
+                <p>She accepted me :)</p>
+                <p>I was so happyyy todayyyyy!!!! I WAS REALLY, GENUINELY VERY HAPPY AND I STILL AM!!!😭😭</p>
+                <p>I never thought it would happen. When she said yes, my hands were shaking, I couldn't think properly, and I was blushing nonstop. Even now, whenever she says even the slightest flirty thing, I start to blush😭😭</p>
+                <p>Now I'll burn every diary of mine😭💗</p>
+                <p>I just hope she won't leave me💗</p>
+                <p>I love her more than she can ever imagine💗</p>
+                <p>But at the same time, I'm feeling like maybe she's not really into me… like she's forcing herself to talk to me that way☹️</p>
+                <p>I hope it's just me overthinking. I don't want my thoughts to be real☹️</p>
+                <p>Anyway, after all, I'm happy. I finally got her, that's all that matters to me😭💗</p>
+                <p style="font-weight: bold; color: #1a3a52; margin-top: 20px;">If happiness has a name, for me it's you, Khushi💗</p>
+            </div>
+        </div>
+
+        <div class="ending">
+            <h2>Forever</h2>
+            <p>I know a lot has happened between us.</p>
+            <p>We have fought. We have hurt each other.</p>
+            <p>And maybe in the future there will be more fights.</p>
+            <p>But I promise I will always try to fix things first.</p>
+            <p>I will never let anything come between us.</p>
+            <br>
+            <p>This is your first Valentine's Day.</p>
+            <p>Being online I could not do much.</p>
+            <p>But I did everything I could.</p>
+            <br>
+            <p class="love-note">I love you so much Khushu.</p>
+            <p class="love-note">This is our story so far.</p>
+            <p class="love-note">And with all my heart I hope<br>we stay together forever.</p>
+            <br>
+            <div class="hearts">♡ ♡ ♡</div>
+        </div>
+    </div>
+</body>
+</html>
